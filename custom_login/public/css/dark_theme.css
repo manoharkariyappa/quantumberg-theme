@@ -640,3 +640,91 @@ html[data-theme="dark"] .shortcut-widget-box .indicator-pill {
     background: rgba(139, 92, 246, 0.2) !important;
     color: #E9D5FF !important;
 }
+
+/* ==========================================================
+   GLOBAL THEME TOKENS
+   Any app that uses standard CSS variables inherits the dark
+   theme automatically. No app-specific selectors are used.
+   Vue apps are covered below via Vue's own [data-v-app] marker.
+   ========================================================== */
+
+html[data-theme="dark"] {
+	color-scheme: dark;
+
+	--bg-color: #0f0e14;
+	--card-bg: #17151f;
+	--card-bg-hover: #211d2c;
+	--border-color: #2d2938;
+	--text-color: #ffffff;
+	--heading-color: #f8f6fc;
+	--fg-color: #ffffff;
+	--text-muted: #b9b2cc;
+	--subtle-fg: #17151f;
+	--control-bg: #1c1a24;
+	--control-border: #2d2938;
+	--surface-menu-bar: #17151f;
+}
+
+/* Generic desk surface, independent of the app or page rendering it. */
+
+html[data-theme="dark"] .layout-main-section {
+	color-scheme: dark;
+	color: #ffffff !important;
+	background-color: #0f0e14 !important;
+}
+
+/* Vue 3 marks every mounted app root with [data-v-app]. */
+
+html[data-theme="dark"] [data-v-app] {
+	color-scheme: dark;
+	background-color: #0f0e14 !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-v-app] :is(div, section, article, main, aside, header, footer, table, thead, tbody, th, td) {
+	background-color: #17151f !important;
+	border-color: #2d2938 !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-v-app] thead {
+	background-color: #211d2c !important;
+}
+
+html[data-theme="dark"] [data-v-app] :is(h1, h2, h3, h4, h5, h6, p, span, label, small, li, th, td) {
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-v-app] :is(input, select, textarea, option) {
+	color-scheme: dark;
+	color: #ffffff !important;
+	background-color: #1c1a24 !important;
+	border-color: #2d2938 !important;
+}
+
+html[data-theme="dark"] [data-v-app] button {
+	background-image: none !important;
+	background-color: #2a2440 !important;
+	border-color: #3a3150 !important;
+	color: #ffffff !important;
+}
+
+html[data-theme="dark"] [data-v-app] a {
+	color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] [data-v-app] a:hover {
+	color: #ddd6fe !important;
+}
+
+html[data-theme="dark"] [data-v-app] svg :is(text, tspan) {
+	fill: #b9b2cc !important;
+}
+
+html[data-theme="dark"] [data-v-app] ::-webkit-scrollbar-track {
+	background: #14121b !important;
+}
+
+html[data-theme="dark"] [data-v-app] ::-webkit-scrollbar-thumb {
+	background: #4b3d72 !important;
+}
