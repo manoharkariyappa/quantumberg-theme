@@ -28,24 +28,8 @@ _CSS_VERSION = max(
 )
 
 
-_JS_DIR = Path(__file__).parent / "public" / "js"
-
-_JS_VERSION = max(
-    (
-        int((_JS_DIR / name).stat().st_mtime)
-        for name in ("custom_desktop_icons.js", "dark_dashboards.js")
-        if (_JS_DIR / name).exists()
-    ),
-    default=1,
-)
-
-
 def _css(name):
     return f"/assets/custom_login/css/{name}?v={_CSS_VERSION}"
-
-
-def _js(name):
-    return f"/assets/custom_login/js/{name}?v={_JS_VERSION}"
 
 
 after_install = "custom_login.custom_login.install.after_install"
@@ -70,8 +54,7 @@ app_include_css = [
 ]
 
 app_include_js = [
-    _js("custom_desktop_icons.js"),
-    _js("dark_dashboards.js"),
+    "/assets/custom_login/js/custom_desktop_icons.js"
 ]
 # app_include_css = "/assets/custom_login/css/morphosis_theme.css"
 # Apps

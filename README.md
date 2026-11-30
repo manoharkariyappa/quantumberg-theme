@@ -38,7 +38,6 @@ customizations for Frappe/ERPNext.
 - Radial-gradient workspace backdrop with elevated, rounded widget and shortcut cards
 - Hover lift states for widgets and shortcuts
 - Matching dark theme (`html[data-theme="dark"]`) overrides
-- Global Vue dashboard dark styling: any Vue app inherits the theme automatically, including dashboards mounted in Shadow DOM or added by other apps
 - Custom workspace app icons
 - CSS files are versioned from their modification time, so changes are never hidden by browser caching
 
