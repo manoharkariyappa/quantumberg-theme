@@ -1228,3 +1228,19 @@ html[data-theme="dark"] .main-section .checkbox input[type="checkbox"] {
     border-radius: 12px !important;
     box-shadow: inset 3px 0 0 #F9A8D4, 0 8px 18px -12px rgba(0, 0, 0, 0.4) !important;
 }
+
+/* =========================================================
+   QUERY REPORT - DROPDOWN STACKING FIX
+   Keep Actions and three-dot menus above report filters
+========================================================= */
+
+#page-query-report .page-head {
+    position: relative !important;
+    z-index: 20 !important;
+    overflow: visible !important;
+}
+
+#page-query-report .page-head .dropdown-menu {
+    z-index: 1055 !important;
+}
+

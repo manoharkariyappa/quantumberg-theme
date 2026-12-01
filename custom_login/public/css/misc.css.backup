@@ -1,0 +1,1230 @@
+/* =========================================================
+   QUANTUMBERG ERPNext
+   STYLE 6 — RIGHT SIDE + FORM FIELDS + CHECKBOX FIX
+   =========================================================
+
+   SIDEBAR:
+   - Existing sidebar is NOT changed
+
+   RIGHT SIDE:
+   - Soft Quantumberg purple/pink background
+   - White cards
+   - Purple/magenta accents
+
+   FORM:
+   - Visible input fields
+   - Visible select/link fields
+   - Purple labels
+   - Magenta focus
+   - Working checkboxes
+========================================================= */
+
+
+/* =========================================================
+   QUANTUMBERG COLORS
+=========================================================
+
+   Dark Purple : #321247
+   Purple      : #453D89
+   Primary     : #54206F
+   Violet      : #673AB7
+   Magenta     : #B83C91
+   Pink        : #D84B9D
+========================================================= */
+
+
+/* =========================================================
+   1. RIGHT SIDE BACKGROUND
+========================================================= */
+
+.main-section {
+
+    background:
+        radial-gradient(
+            circle at 92% 0%,
+            rgba(216, 75, 157, 0.18),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 5% 100%,
+            rgba(103, 58, 183, 0.14),
+            transparent 38%
+        ),
+
+        linear-gradient(
+            135deg,
+            #F3EDF8 0%,
+            #FAF7FC 45%,
+            #FCEFF8 100%
+        ) !important;
+}
+
+
+/* =========================================================
+   2. MAIN CONTENT
+========================================================= */
+
+.main-section .page-container,
+.main-section .page-content,
+.main-section .layout-main-section {
+
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   3. PAGE HEADER
+========================================================= */
+
+.main-section .page-head {
+
+    background:
+        rgba(255, 255, 255, 0.78) !important;
+
+    border-bottom:
+        1px solid rgba(84, 32, 111, 0.08) !important;
+
+    backdrop-filter:
+        blur(12px);
+}
+
+
+/* Page title */
+
+.main-section .title-text {
+
+    color:
+        #321247 !important;
+
+    font-weight:
+        600 !important;
+}
+
+
+/* Breadcrumb */
+
+.main-section .breadcrumb {
+
+    color:
+        #54206F !important;
+}
+
+
+.main-section .breadcrumb a {
+
+    color:
+        #673AB7 !important;
+}
+
+
+/* =========================================================
+   4. FORM AREA
+========================================================= */
+
+.main-section .form-layout {
+
+    background:
+        transparent !important;
+}
+
+
+.main-section .form-page {
+
+    background:
+        transparent !important;
+}
+
+
+/* =========================================================
+   5. FORM SECTION
+========================================================= */
+
+.main-section .form-section {
+
+    background:
+        rgba(255, 255, 255, 0.35) !important;
+}
+
+
+/* =========================================================
+   6. FORM SECTION HEADINGS
+========================================================= */
+
+.main-section .form-section .section-head,
+.main-section .form-section .section-head .section-title {
+
+    color:
+        #54206F !important;
+
+    font-weight:
+        600 !important;
+}
+
+
+/* =========================================================
+   7. FIELD LABELS
+========================================================= */
+
+.main-section .frappe-control .label,
+.main-section .frappe-control .control-label {
+
+    color:
+        #54206F !important;
+
+    font-weight:
+        500 !important;
+}
+
+
+/* Required star */
+
+.main-section .frappe-control .reqd {
+
+    color:
+        #C8499A !important;
+}
+
+
+/* =========================================================
+   8. TEXT INPUTS
+========================================================= */
+
+.main-section input.form-control,
+.main-section textarea.form-control,
+.main-section select.form-control {
+
+    background:
+        #FFFFFF !important;
+
+    border:
+        1px solid #D8CBE2 !important;
+
+    border-radius:
+        8px !important;
+
+    color:
+        #321247 !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+/* =========================================================
+   9. FRAPPE INPUT CONTROL
+========================================================= */
+
+.main-section .control-input {
+
+    background:
+        #FFFFFF !important;
+
+    border:
+        1px solid #D8CBE2 !important;
+
+    border-radius:
+        8px !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+/* Inputs inside Frappe control */
+
+.main-section .control-input input,
+.main-section .control-input textarea,
+.main-section .control-input select {
+
+    background:
+        #FFFFFF !important;
+
+    color:
+        #321247 !important;
+
+    border-color:
+        transparent !important;
+
+    box-shadow:
+        none !important;
+}
+
+
+/* =========================================================
+   10. LINK FIELDS
+========================================================= */
+
+.main-section .link-field {
+
+    background:
+        #FFFFFF !important;
+
+    border:
+        1px solid #D8CBE2 !important;
+
+    border-radius:
+        8px !important;
+}
+
+
+.main-section .link-field input {
+
+    background:
+        #FFFFFF !important;
+
+    color:
+        #321247 !important;
+
+    border:
+        none !important;
+}
+
+
+/* =========================================================
+   11. INPUT WITH FEEDBACK
+========================================================= */
+
+.main-section .input-with-feedback {
+
+    background:
+        #FFFFFF !important;
+
+    color:
+        #321247 !important;
+}
+
+
+/* =========================================================
+   12. SELECT FIELDS
+========================================================= */
+
+.main-section select {
+
+    background-color:
+        #FFFFFF !important;
+
+    color:
+        #321247 !important;
+
+    border-color:
+        #D8CBE2 !important;
+}
+
+
+/* =========================================================
+   13. READ ONLY VALUE
+========================================================= */
+
+.main-section .control-value {
+
+    color:
+        #321247 !important;
+
+    background:
+        transparent !important;
+}
+
+
+/* =========================================================
+   14. PLACEHOLDER
+========================================================= */
+
+.main-section input::placeholder,
+.main-section textarea::placeholder,
+.main-section .form-control::placeholder {
+
+    color:
+        #8D7A99 !important;
+
+    opacity:
+        1 !important;
+}
+
+
+/* =========================================================
+   15. INPUT FOCUS
+========================================================= */
+
+.main-section input.form-control:focus,
+.main-section textarea.form-control:focus,
+.main-section select.form-control:focus,
+.main-section .control-input:focus-within,
+.main-section .link-field:focus-within {
+
+    border-color:
+        #B83C91 !important;
+
+    box-shadow:
+        0 0 0 2px rgba(184, 60, 145, 0.12) !important;
+
+    outline:
+        none !important;
+}
+
+
+/* =========================================================
+   16. FORM PRIMARY BUTTON
+========================================================= */
+
+.main-section .btn-primary {
+
+    background:
+        linear-gradient(
+            90deg,
+            #54206F 0%,
+            #B83C91 100%
+        ) !important;
+
+    border-color:
+        transparent !important;
+
+    color:
+        #FFFFFF !important;
+
+    box-shadow:
+        0 5px 14px rgba(84, 32, 111, 0.18) !important;
+}
+
+
+.main-section .btn-primary:hover {
+
+    background:
+        linear-gradient(
+            90deg,
+            #453D89 0%,
+            #C8499A 100%
+        ) !important;
+
+    color:
+        #FFFFFF !important;
+}
+
+
+/* =========================================================
+   17. SECONDARY BUTTONS
+========================================================= */
+
+.main-section .btn-secondary,
+.main-section .btn-light {
+
+    background:
+        rgba(255, 255, 255, 0.90) !important;
+
+    border:
+        1px solid rgba(103, 58, 183, 0.15) !important;
+
+    color:
+        #54206F !important;
+}
+
+
+.main-section .btn-secondary:hover,
+.main-section .btn-light:hover {
+
+    background:
+        #F4EAF7 !important;
+
+    color:
+        #54206F !important;
+}
+
+
+/* =========================================================
+   18. DASHBOARD / CHART CARDS
+========================================================= */
+
+.main-section .widget,
+.main-section .dashboard-widget-box,
+.main-section .chart-container {
+
+    background:
+        rgba(255, 255, 255, 0.90) !important;
+
+    border:
+        1px solid rgba(84, 32, 111, 0.08) !important;
+
+    border-radius:
+        16px !important;
+
+    box-shadow:
+        0 8px 25px rgba(69, 61, 137, 0.07) !important;
+}
+
+
+/* =========================================================
+   19. BRAND LINE ON CARDS
+========================================================= */
+
+.main-section .widget,
+.main-section .dashboard-widget-box {
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+}
+
+
+.main-section .widget::before,
+.main-section .dashboard-widget-box::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        0;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    height:
+        3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #453D89 0%,
+            #673AB7 50%,
+            #C8499A 100%
+        );
+
+    z-index:
+        2;
+}
+
+
+/* =========================================================
+   20. WIDGET TITLES
+========================================================= */
+
+.main-section .widget-title,
+.main-section .widget-label {
+
+    color:
+        #54206F !important;
+
+    font-weight:
+        600 !important;
+}
+
+
+/* =========================================================
+   21. SECTION TITLES
+========================================================= */
+
+.main-section .section-title,
+.main-section .section-head,
+.main-section .section-head h3,
+.main-section .section-head h4 {
+
+    color:
+        #54206F !important;
+}
+
+
+/* =========================================================
+   22. KPI VALUES
+========================================================= */
+
+.main-section .number,
+.main-section .stat-value,
+.main-section .value {
+
+    color:
+        #321247 !important;
+
+    font-weight:
+        700 !important;
+}
+
+
+/* =========================================================
+   23. LINKS
+========================================================= */
+
+.main-section a {
+
+    color:
+        #673AB7;
+}
+
+
+.main-section a:hover {
+
+    color:
+        #B83C91;
+}
+
+
+/* =========================================================
+   24. LIST ROWS
+========================================================= */
+
+.main-section .list-row-container,
+.main-section .list-row {
+
+    background:
+        rgba(255, 255, 255, 0.84) !important;
+
+    border-color:
+        rgba(84, 32, 111, 0.07) !important;
+}
+
+
+.main-section .list-row:hover {
+
+    background:
+        #F8F1FA !important;
+}
+
+
+/* =========================================================
+   25. TABLE HEADER
+========================================================= */
+
+.main-section .list-row-head {
+
+    background:
+        rgba(103, 58, 183, 0.06) !important;
+
+    color:
+        #54206F !important;
+}
+
+
+/* =========================================================
+   26. CARDS
+========================================================= */
+
+.main-section .card {
+
+    background:
+        rgba(255, 255, 255, 0.88) !important;
+
+    border-color:
+        rgba(84, 32, 111, 0.08) !important;
+}
+
+
+/* =========================================================
+   27. DROPDOWN
+========================================================= */
+
+.main-section .dropdown-menu {
+
+    background:
+        #FFFFFF !important;
+
+    border-color:
+        rgba(84, 32, 111, 0.10) !important;
+
+    box-shadow:
+        0 12px 30px rgba(69, 61, 137, 0.15) !important;
+}
+
+
+.main-section .dropdown-item:hover {
+
+    background:
+        #F4EAF7 !important;
+
+    color:
+        #54206F !important;
+}
+
+
+/* =========================================================
+   28. BADGES
+========================================================= */
+
+.main-section .badge {
+
+    background:
+        #F1E5F5 !important;
+
+    color:
+        #54206F !important;
+}
+
+
+/* =========================================================
+   29. DIVIDERS
+========================================================= */
+
+.main-section hr {
+
+    border-color:
+        rgba(84, 32, 111, 0.08) !important;
+}
+
+
+/* =========================================================
+   30. CHECKBOX FIX
+========================================================= */
+
+/*
+   Restore the native checkbox appearance.
+   This makes the check mark visible when selected.
+*/
+
+.main-section input[type="checkbox"] {
+
+    appearance:
+        auto !important;
+
+    -webkit-appearance:
+        checkbox !important;
+
+    width:
+        18px !important;
+
+    height:
+        18px !important;
+
+    accent-color:
+        #673AB7 !important;
+
+    cursor:
+        pointer !important;
+
+    opacity:
+        1 !important;
+
+    visibility:
+        visible !important;
+}
+
+
+/* Checked state */
+
+.main-section input[type="checkbox"]:checked {
+
+    accent-color:
+        #B83C91 !important;
+
+    opacity:
+        1 !important;
+
+    visibility:
+        visible !important;
+}
+
+
+/* Checkbox wrapper */
+
+.main-section .checkbox {
+
+    opacity:
+        1 !important;
+
+    visibility:
+        visible !important;
+}
+
+
+/* Checkbox label */
+
+.main-section .checkbox label,
+.main-section .checkbox-label,
+.main-section .check-label {
+
+    color:
+        #321247 !important;
+
+    cursor:
+        pointer !important;
+}
+
+
+/* Frappe checkbox input */
+
+.main-section .checkbox input[type="checkbox"] {
+
+    appearance:
+        auto !important;
+
+    -webkit-appearance:
+        checkbox !important;
+
+    display:
+        inline-block !important;
+
+    opacity:
+        1 !important;
+
+    visibility:
+        visible !important;
+
+    accent-color:
+        #673AB7 !important;
+}
+
+
+/* Checked Frappe checkbox */
+
+.main-section .checkbox input[type="checkbox"]:checked {
+
+    accent-color:
+        #B83C91 !important;
+}
+
+
+/* =========================================================
+   31. CHECKBOX / SWITCH LABEL TEXT
+========================================================= */
+
+.main-section .checkbox label span,
+.main-section .checkbox label {
+
+    color:
+        #321247 !important;
+}
+
+
+/* =========================================================
+   32. RIGHT SIDE SCROLLBAR
+========================================================= */
+
+.main-section::-webkit-scrollbar {
+
+    width:
+        7px;
+}
+
+
+.main-section::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            180deg,
+            #673AB7,
+            #C8499A
+        );
+
+    border-radius:
+        10px;
+}
+
+
+.main-section::-webkit-scrollbar-track {
+
+    background:
+        rgba(103, 58, 183, 0.05);
+}
+
+
+/* =========================================================
+   33. MOBILE
+   Background only.
+   No layout/grid/width changes.
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .main-section {
+
+        background:
+            radial-gradient(
+                circle at 100% 0%,
+                rgba(216, 75, 157, 0.14),
+                transparent 40%
+            ),
+
+            linear-gradient(
+                135deg,
+                #F3EDF8 0%,
+                #FFFFFF 100%
+            ) !important;
+    }
+
+
+    .main-section .page-container,
+    .main-section .page-content,
+    .main-section .layout-main-section {
+
+        background:
+            transparent !important;
+    }
+}
+
+html[data-theme="dark"] .main-section {
+    background:
+        radial-gradient(circle at 92% 0%, rgba(196, 63, 157, 0.14), transparent 35%),
+        radial-gradient(circle at 5% 100%, rgba(73, 59, 145, 0.20), transparent 38%),
+        linear-gradient(135deg, #0f0e14 0%, #121016 55%, #0d0c12 100%) !important;
+}
+
+html[data-theme="dark"] .main-section .page-head {
+    background: var(--bg-color, #171717) !important;
+    border-bottom-color: var(--border-color, #2d2938) !important;
+    backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .main-section .title-text,
+html[data-theme="dark"] .main-section .form-section .section-head,
+html[data-theme="dark"] .main-section .form-section .section-head .section-title,
+html[data-theme="dark"] .main-section .frappe-control .label,
+html[data-theme="dark"] .main-section .frappe-control .control-label,
+html[data-theme="dark"] .main-section .widget-title,
+html[data-theme="dark"] .main-section .widget-label,
+html[data-theme="dark"] .main-section .section-title,
+html[data-theme="dark"] .main-section .section-head h3,
+html[data-theme="dark"] .main-section .section-head h4,
+html[data-theme="dark"] .main-section .number,
+html[data-theme="dark"] .main-section .stat-value,
+html[data-theme="dark"] .main-section .value,
+html[data-theme="dark"] .main-section .control-value,
+html[data-theme="dark"] .main-section .checkbox label,
+html[data-theme="dark"] .main-section .checkbox-label,
+html[data-theme="dark"] .main-section .check-label,
+html[data-theme="dark"] .main-section .checkbox label span {
+    color: var(--text-color, #f8f8f8) !important;
+}
+
+html[data-theme="dark"] .main-section .breadcrumb {
+    color: var(--text-muted, #a8a2b8) !important;
+}
+
+html[data-theme="dark"] .main-section .breadcrumb a,
+html[data-theme="dark"] .main-section a {
+    color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] .main-section a:hover {
+    color: #e9d5ff !important;
+}
+
+html[data-theme="dark"] .main-section .form-section {
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+html[data-theme="dark"] .main-section input.form-control,
+html[data-theme="dark"] .main-section textarea.form-control,
+html[data-theme="dark"] .main-section select.form-control,
+html[data-theme="dark"] .main-section .control-input,
+html[data-theme="dark"] .main-section .control-input input,
+html[data-theme="dark"] .main-section .control-input textarea,
+html[data-theme="dark"] .main-section .control-input select,
+html[data-theme="dark"] .main-section .link-field,
+html[data-theme="dark"] .main-section .link-field input,
+html[data-theme="dark"] .main-section .input-with-feedback,
+html[data-theme="dark"] .main-section select {
+    background: var(--control-bg, #1c1a24) !important;
+    border-color: var(--border-color, #2d2938) !important;
+    color: var(--text-color, #f8f8f8) !important;
+}
+
+html[data-theme="dark"] .main-section input::placeholder,
+html[data-theme="dark"] .main-section textarea::placeholder,
+html[data-theme="dark"] .main-section .form-control::placeholder {
+    color: var(--text-muted, #a8a2b8) !important;
+}
+
+html[data-theme="dark"] .main-section input.form-control:focus,
+html[data-theme="dark"] .main-section textarea.form-control:focus,
+html[data-theme="dark"] .main-section select.form-control:focus,
+html[data-theme="dark"] .main-section .control-input:focus-within,
+html[data-theme="dark"] .main-section .link-field:focus-within {
+    border-color: #c4b5fd !important;
+    box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.15) !important;
+}
+
+html[data-theme="dark"] .main-section .btn-default,
+html[data-theme="dark"] .main-section .btn-secondary,
+html[data-theme="dark"] .main-section .btn-light {
+    background: var(--control-bg, #1c1a24) !important;
+    border-color: var(--border-color, #2d2938) !important;
+    color: var(--text-color, #f8f8f8) !important;
+}
+
+html[data-theme="dark"] .main-section .btn-default:hover,
+html[data-theme="dark"] .main-section .btn-secondary:hover,
+html[data-theme="dark"] .main-section .btn-light:hover {
+    background: #262331 !important;
+    color: #f8f8f8 !important;
+}
+
+html[data-theme="dark"] .main-section .widget,
+html[data-theme="dark"] .main-section .dashboard-widget-box,
+html[data-theme="dark"] .main-section .chart-container,
+html[data-theme="dark"] .main-section .card {
+    background: var(--card-bg, #171717) !important;
+    border-color: var(--border-color, #2d2938) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .main-section .list-row-container,
+html[data-theme="dark"] .main-section .list-row {
+    background: var(--card-bg, #171717) !important;
+    border-color: var(--border-color, #2d2938) !important;
+}
+
+html[data-theme="dark"] .main-section .list-row:hover {
+    background: #211d2c !important;
+}
+
+html[data-theme="dark"] .main-section .list-row,
+html[data-theme="dark"] .main-section .list-row .list-row-col,
+html[data-theme="dark"] .main-section .list-row .list-subject {
+    color: var(--text-color, #f8f8f8) !important;
+    transition: none !important;
+}
+
+html[data-theme="dark"] .main-section .list-row-head {
+    background: #211d2c !important;
+    color: #b9b2cc !important;
+    transition: none !important;
+}
+
+html[data-theme="dark"] .main-section .list-row-head * {
+    color: #b9b2cc !important;
+    transition: none !important;
+}
+
+html[data-theme="dark"] .main-section .dropdown-menu {
+    background: var(--popover-bg, #23212c) !important;
+    border-color: var(--border-color, #2d2938) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] .main-section .dropdown-item {
+    color: var(--text-color, #f8f8f8) !important;
+}
+
+html[data-theme="dark"] .main-section .dropdown-item:hover {
+    background: #2b2838 !important;
+    color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] .main-section .badge {
+    background: rgba(76, 29, 149, 0.45) !important;
+    color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] .main-section hr {
+    border-color: var(--border-color, #2d2938) !important;
+}
+
+html[data-theme="dark"] .main-section .frappe-control .reqd {
+    color: #f9a8d4 !important;
+}
+
+html[data-theme="dark"] .main-section input[type="checkbox"],
+html[data-theme="dark"] .main-section .checkbox input[type="checkbox"] {
+    accent-color: #c4b5fd !important;
+}
+
+:root {
+    --desk-primary-deep: #3B2F6E;
+    --desk-primary: #5B45A8;
+    --desk-accent: #C8499A;
+    --desk-glass: rgba(255, 255, 255, 0.88);
+    --desk-stroke: rgba(255, 255, 255, 0.92);
+    --desk-radius: 18px;
+    --desk-shadow: 0 18px 40px -20px rgba(59, 47, 110, 0.5);
+    --desk-shadow-hover: 0 26px 50px -20px rgba(59, 47, 110, 0.6);
+}
+
+.navbar {
+    background: linear-gradient(105deg, #3B2F6E 0%, #5B45A8 46%, #A23E93 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 10px 30px -14px rgba(59, 47, 110, 0.55) !important;
+    color: #fff !important;
+}
+
+.navbar a,
+.navbar button,
+.navbar .nav-link,
+.navbar .navbar-home,
+.navbar .navbar-text,
+.navbar .dropdown-toggle {
+    color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.navbar a:hover,
+.navbar button:hover,
+.navbar .nav-link:hover,
+.navbar .dropdown-toggle:hover {
+    color: #fff !important;
+}
+
+.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #fff !important;
+}
+
+.navbar .search-bar,
+.navbar .form-control,
+.navbar .input-group,
+.navbar [data-fieldname="search"] {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 999px !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.navbar .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.navbar .dropdown-menu {
+    color: var(--text-color) !important;
+    background: var(--card-bg, #fff) !important;
+    border: 1px solid var(--border-color, #e8e3ef) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 40px -16px rgba(59, 47, 110, 0.35) !important;
+}
+
+.navbar .dropdown-menu .dropdown-item {
+    color: var(--text-color) !important;
+    border-radius: 8px !important;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+    background: var(--qb-primary-soft, #F3EDF8) !important;
+    color: var(--desk-primary) !important;
+}
+
+.navbar .avatar,
+.navbar .navbar-avatar img {
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+.page-head {
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.96), rgba(247, 240, 252, 0.94)) !important;
+    border-bottom: 1px solid rgba(139, 106, 190, 0.2) !important;
+    box-shadow: 0 12px 30px -20px rgba(59, 47, 110, 0.55) !important;
+    backdrop-filter: blur(16px);
+}
+
+.page-head-content {
+    padding: 8px 22px !important;
+}
+
+.page-title .title-text,
+.page-head .title-text {
+    color: var(--desk-primary-deep) !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.4px !important;
+}
+
+.page-head .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin-bottom: 2px !important;
+}
+
+.page-head .breadcrumb a,
+.page-head .breadcrumb li {
+    color: var(--desk-accent) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+}
+
+.workspace-page,
+.desktop-page,
+.layout-main-section[data-page-route="Workspaces"] {
+    background-color: #FAF7FD !important;
+    background-image:
+        radial-gradient(circle at 10% 5%, rgba(200, 73, 154, 0.13), transparent 30%),
+        radial-gradient(circle at 92% 12%, rgba(91, 69, 168, 0.15), transparent 32%),
+        radial-gradient(rgba(91, 69, 168, 0.07) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+}
+
+.widget-group .widget,
+.workspace-body .widget,
+.workspace-page .widget {
+    background: var(--desk-glass) !important;
+    border: 1px solid var(--desk-stroke) !important;
+    border-radius: var(--desk-radius) !important;
+    box-shadow: var(--desk-shadow) !important;
+    backdrop-filter: blur(12px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.widget-group .widget:hover,
+.workspace-body .widget:hover,
+.workspace-page .widget:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200, 73, 154, 0.4) !important;
+    box-shadow: var(--desk-shadow-hover) !important;
+}
+
+.widget-head {
+    border-bottom-color: rgba(91, 69, 168, 0.12) !important;
+    padding: 14px 18px !important;
+}
+
+.widget-title {
+    color: var(--desk-primary-deep) !important;
+    font-weight: 700 !important;
+}
+
+.widget-subtitle {
+    color: #8A7FA0 !important;
+}
+
+.widget-group-title {
+    color: var(--desk-primary-deep) !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px !important;
+}
+
+.widget-group-title::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--desk-accent);
+    box-shadow: 0 0 0 4px rgba(200, 73, 154, 0.14);
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.shortcut-widget-box {
+    min-height: 92px !important;
+    padding: 18px !important;
+    border-radius: var(--desk-radius) !important;
+    background: linear-gradient(145deg, #FFFFFF, #F7F1FC) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    box-shadow: 0 12px 28px -18px rgba(59, 47, 110, 0.55) !important;
+}
+
+.shortcut-widget-box:hover {
+    background: linear-gradient(145deg, #FFFFFF, #FDEFF8) !important;
+    border-color: rgba(200, 73, 154, 0.45) !important;
+}
+
+.shortcut-widget-box .widget-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--desk-primary-deep) !important;
+}
+
+.shortcut-widget-box .indicator-pill {
+    background: rgba(91, 69, 168, 0.1) !important;
+    color: var(--desk-primary) !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+}
+
+.layout-side-section .sidebar-item-container .sidebar-item.active,
+.layout-side-section .sidebar-item.active {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06)) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 3px 0 0 #F9A8D4, 0 8px 18px -12px rgba(0, 0, 0, 0.4) !important;
+}

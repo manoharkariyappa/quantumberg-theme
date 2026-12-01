@@ -217,3 +217,58 @@
     stroke: white !important;
 
 }
+
+/* ==========================================================
+   MORPHOSIS - REPORT DROPDOWN FIX
+========================================================== */
+
+/* Actions and three-dot dropdown menus */
+.query-report .dropdown-menu,
+.report-wrapper .dropdown-menu,
+.page-form .dropdown-menu {
+    background: #160844 !important;
+    border: 1px solid #5642a5 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5) !important;
+    z-index: 9999 !important;
+    min-width: 180px;
+}
+
+/* Dropdown menu text */
+.query-report .dropdown-menu li a,
+.query-report .dropdown-menu a,
+.query-report .dropdown-menu button,
+.page-form .dropdown-menu li a,
+.page-form .dropdown-menu a,
+.page-form .dropdown-menu button {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Hover */
+.query-report .dropdown-menu li a:hover,
+.query-report .dropdown-menu a:hover,
+.page-form .dropdown-menu li a:hover,
+.page-form .dropdown-menu a:hover {
+    background: #32206d !important;
+    color: #ffffff !important;
+}
+
+/* Dropdown icons */
+.query-report .dropdown-menu svg,
+.page-form .dropdown-menu svg {
+    stroke: #ffffff !important;
+}
+
+/* Dropdown dividers */
+.query-report .dropdown-menu .divider,
+.page-form .dropdown-menu .divider {
+    border-color: #5642a5 !important;
+}
+
+/* Ensure dropdown is not clipped */
+.query-report,
+.report-wrapper,
+.report-container {
+    overflow: visible !important;
+}
