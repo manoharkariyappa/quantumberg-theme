@@ -15,17 +15,6 @@
 		te: "Telugu (తెలుగు)",
 	};
 
-	const AUTO_RETRANSLATE_DELAY = 600;
-	const MIN_RETRANSLATE_INTERVAL = 1200;
-	const TRANSLATE_TIMEOUT = 25000;
-
-	const IGNORE_SELECTOR =
-		".dat-translator-dialog, .notranslate, [translate='no'], .gt_switcher_wrapper, " +
-		"svg, canvas, .tooltip, .popover, .dropdown-menu, .frappe-notification, .toast";
-
-	const REVEAL_SELECTOR =
-		".modal, .modal-dialog, .modal-content, .tab-pane, .page-container, .frappe-card, [role='dialog']";
-
 	const state = {
 		settings: null,
 		language: "en",
@@ -33,12 +22,6 @@
 		widgetLoaded: false,
 		widgetLoading: false,
 		widgetCallbacks: [],
-		busy: false,
-		pendingRetranslate: false,
-		lastAutoRetranslate: 0,
-		retranslateTimer: null,
-		finishPoll: null,
-		observer: null,
 		dialog: null,
 		initialized: false,
 		desktopMenuSynced: false,
@@ -79,78 +62,6 @@
 
 	function translator() {
 		return (window.__GT && window.__GT.translator) || null;
-	}
-
-	function translatorBusy() {
-		const gt = translator();
-		return !!(gt && gt.libReady && !gt.finished && !gt.error);
-	}
-
-	function isVisible(element) {
-		if (!element || element.nodeType !== 1) return false;
-		if (element.hasAttribute("hidden")) return false;
-		const style = window.getComputedStyle(element);
-		return style.display !== "none" && style.visibility !== "hidden";
-	}
-
-	function hasTranslatableText(node) {
-		if (!node || node.nodeType !== 1) return false;
-		if (node.matches("script, style, link, meta, noscript")) return false;
-		if (node.closest(IGNORE_SELECTOR)) return false;
-		if (
-			node.classList &&
-			(node.classList.contains("translated-ltr") || node.classList.contains("translated-rtl"))
-		) {
-			return false;
-		}
-		return /[A-Za-z\u00C0-\uFFFF]/.test(node.textContent || "");
-	}
-
-	function isRelevantAddition(record) {
-		return Array.from(record.addedNodes).some((node) => hasTranslatableText(node));
-	}
-
-	function isRevealMutation(record) {
-		if (record.type !== "attributes") return false;
-		if (!["class", "style", "hidden"].includes(record.attributeName)) return false;
-		const target = record.target;
-		if (!target || target.nodeType !== 1) return false;
-		if (!target.matches(REVEAL_SELECTOR)) return false;
-		if (target.closest(IGNORE_SELECTOR)) return false;
-
-		if (record.attributeName === "class") {
-			const strip = (value) => String(value || "").replace(/\btranslated-(ltr|rtl)\b/g, "").trim();
-			if (strip(record.oldValue) === strip(target.className)) return false;
-		}
-
-		return isVisible(target) && hasTranslatableText(target);
-	}
-
-	function clearFinishPoll() {
-		if (state.finishPoll) {
-			clearTimeout(state.finishPoll);
-			state.finishPoll = null;
-		}
-	}
-
-	function waitForTranslation(callback) {
-		clearFinishPoll();
-		const started = Date.now();
-		const check = () => {
-			const gt = translator();
-			if (gt && (gt.finished || gt.error)) {
-				state.finishPoll = null;
-				callback();
-				return;
-			}
-			if (Date.now() - started > TRANSLATE_TIMEOUT) {
-				state.finishPoll = null;
-				callback();
-				return;
-			}
-			state.finishPoll = setTimeout(check, 150);
-		};
-		state.finishPoll = setTimeout(check, 150);
 	}
 
 	function setLanguageCookie(language) {
@@ -260,33 +171,27 @@
 		document.head.appendChild(script);
 	}
 
-	function translateNow(force) {
+	// GTranslate already keeps its own MutationObserver on the page and translates
+	// content that is added later (tabs, dialogs, list views, etc). Text must be
+	// translated exactly once: forcing a revert + re-translate on every DOM change
+	// caused already-translated strings to be translated again, which produced
+	// inconsistent words and wrong meanings.
+	function translateNow() {
 		const source = state.settings.default_language;
 		const target = state.language;
 		if (!target || target === source) return;
 		if (typeof window.doGTranslate !== "function") return;
 
-		if (!force) {
-			window.doGTranslate(`${source}|${target}`);
-			return;
-		}
+		const gt = translator();
+		// GTranslate auto-translates from localStorage when it loads. If it has
+		// already finished (or is running), do not start a second pass.
+		if (gt && gt.libReady && gt.finished) return;
 
-		state.busy = true;
-		document.body.classList.add("dat-translating");
-		if (window.__GT && window.__GT.translator && typeof window.__GT.translator.revert === "function") {
-			window.__GT.translator.revert();
-		}
-		setGTranslateState(source, target);
-		setTimeout(() => {
-			window.doGTranslate(`${source}|${target}`);
-			setTimeout(() => {
-				state.busy = false;
-				document.body.classList.remove("dat-translating");
-			}, 1500);
-		}, 120);
+		window.doGTranslate(`${source}|${target}`);
 	}
 
-	function applyLanguage(language, force = false) {
+	function applyLanguage(language) {
+		const previous = state.language;
 		state.language = language;
 		setStored(STORAGE.language, language);
 		setLanguageCookie(language);
@@ -294,27 +199,45 @@
 		const source = state.settings.default_language;
 		if (language === source) {
 			clearGTranslateState();
-			if (window.__GT && window.__GT.translator && typeof window.__GT.translator.revert === "function") {
-				window.__GT.translator.revert();
+			const gt = translator();
+			if (gt && typeof gt.revert === "function") {
+				gt.revert();
 			}
 			return;
 		}
 
 		setGTranslateState(source, language);
-		loadWidget(() => translateNow(force));
+
+		const gt = translator();
+		if (language === previous && gt && gt.libReady) {
+			// Same language is already applied; do not translate a second time.
+			return;
+		}
+
+		loadWidget(() => {
+			if (typeof window.doGTranslate === "function") {
+				// Switching language is user initiated: GTranslate restores the
+				// current text first and then translates to the new language.
+				window.doGTranslate(`${source}|${language}`);
+			}
+		});
 	}
 
-	function retranslate(manual = false) {
-		if (!state.approved || !state.settings || state.busy) return;
+	function retranslatePage() {
+		if (!state.approved || !state.settings) return;
 		if (state.language === state.settings.default_language) return;
-		if (!manual && Date.now() - state.lastAutoRetranslate < 10000) return;
-		state.lastAutoRetranslate = Date.now();
-		translateNow(true);
-	}
 
-	function scheduleRetranslate(manual = false) {
-		clearTimeout(state.retranslateTimer);
-		state.retranslateTimer = setTimeout(() => retranslate(manual), manual ? 50 : 900);
+		const source = state.settings.default_language;
+		const target = state.language;
+		const gt = translator();
+		if (gt && typeof gt.revert === "function") {
+			gt.revert();
+		}
+		setTimeout(() => {
+			if (typeof window.doGTranslate === "function") {
+				window.doGTranslate(`${source}|${target}`);
+			}
+		}, 150);
 	}
 
 	function showConsent(onApprove, onDecline) {
@@ -372,7 +295,7 @@
 
 				const approveAndApply = () => {
 					approveTranslation();
-					applyLanguage(language, true);
+					applyLanguage(language);
 					dialog.hide();
 				};
 
@@ -384,7 +307,7 @@
 				}
 
 				state.approved = true;
-				applyLanguage(language, true);
+				applyLanguage(language);
 				dialog.hide();
 			},
 		});
@@ -402,7 +325,7 @@
 		const select = dialog.fields_dict.translator.$wrapper.find(".dat-language-select")[0];
 		select.value = state.language;
 		dialog.fields_dict.translator.$wrapper.find(".dat-retranslate").on("click", () => {
-			scheduleRetranslate(true);
+			retranslatePage();
 		});
 
 		updateConsentNote();
@@ -433,36 +356,6 @@
 		state.desktopMenuSynced = true;
 	}
 
-	function setupTranslationEvents() {
-		$(document).on("page-change.dat-auto-translate", () => {
-			scheduleRetranslate(false);
-		});
-		if (window.frappe && frappe.router && typeof frappe.router.on === "function") {
-			frappe.router.on("change", () => {
-				scheduleRetranslate(false);
-			});
-		}
-
-		const target = document.getElementById("body") || document.body;
-		if (!target || typeof MutationObserver === "undefined" || state.observer) return;
-
-		state.observer = new MutationObserver((records) => {
-			if (!state.approved || !state.settings || state.busy) return;
-			if (state.language === state.settings.default_language) return;
-			const relevant = records.some((record) =>
-				Array.from(record.addedNodes).some(
-					(node) =>
-						node.nodeType === 1 &&
-						!node.closest(".dat-translator-dialog, .notranslate, [translate='no']")
-				)
-			);
-			if (!relevant) return;
-			scheduleRetranslate(false);
-		});
-
-		state.observer.observe(target, { childList: true, subtree: true });
-	}
-
 	function init() {
 		if (state.initialized) return;
 		state.initialized = true;
@@ -480,12 +373,11 @@
 				}
 
 				syncDesktopMenuItem();
-				setupTranslationEvents();
 
 				if (state.approved && state.language !== settings.default_language) {
 					setGTranslateState(settings.default_language, state.language);
 					setLanguageCookie(state.language);
-					loadWidget(() => translateNow(true));
+					loadWidget(() => translateNow());
 				}
 			},
 		});

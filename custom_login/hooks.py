@@ -33,6 +33,25 @@ def _css(name):
     return f"/assets/custom_login/css/{name}?v={_CSS_VERSION}"
 
 
+_JS_DIR = Path(__file__).parent / "public" / "js"
+
+_JS_VERSION = max(
+    (
+        int((_JS_DIR / name).stat().st_mtime)
+        for name in (
+            "custom_desktop_icons.js",
+            "desk_auto_translate.js",
+        )
+        if (_JS_DIR / name).exists()
+    ),
+    default=1,
+)
+
+
+def _js(name):
+    return f"/assets/custom_login/js/{name}?v={_JS_VERSION}"
+
+
 after_install = "custom_login.custom_login.install.after_install"
 app_include_css = [
     _css("variables.css"),
@@ -56,8 +75,8 @@ app_include_css = [
 ]
 
 app_include_js = [
-    "/assets/custom_login/js/custom_desktop_icons.js",
-    "/assets/custom_login/js/desk_auto_translate.js",
+    _js("custom_desktop_icons.js"),
+    _js("desk_auto_translate.js"),
 ]
 # app_include_css = "/assets/custom_login/css/morphosis_theme.css"
 # Apps
