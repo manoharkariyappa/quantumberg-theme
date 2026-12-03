@@ -22,6 +22,7 @@
 		widgetLoaded: false,
 		widgetLoading: false,
 		widgetCallbacks: [],
+		translatedTarget: null,
 		dialog: null,
 		initialized: false,
 		desktopMenuSynced: false,
@@ -176,22 +177,7 @@
 	// translated exactly once: forcing a revert + re-translate on every DOM change
 	// caused already-translated strings to be translated again, which produced
 	// inconsistent words and wrong meanings.
-	function translateNow() {
-		const source = state.settings.default_language;
-		const target = state.language;
-		if (!target || target === source) return;
-		if (typeof window.doGTranslate !== "function") return;
-
-		const gt = translator();
-		// GTranslate auto-translates from localStorage when it loads. If it has
-		// already finished (or is running), do not start a second pass.
-		if (gt && gt.libReady && gt.finished) return;
-
-		window.doGTranslate(`${source}|${target}`);
-	}
-
 	function applyLanguage(language) {
-		const previous = state.language;
 		state.language = language;
 		setStored(STORAGE.language, language);
 		setLanguageCookie(language);
@@ -199,6 +185,7 @@
 		const source = state.settings.default_language;
 		if (language === source) {
 			clearGTranslateState();
+			state.translatedTarget = null;
 			const gt = translator();
 			if (gt && typeof gt.revert === "function") {
 				gt.revert();
@@ -208,19 +195,26 @@
 
 		setGTranslateState(source, language);
 
-		const gt = translator();
-		if (language === previous && gt && gt.libReady) {
-			// Same language is already applied; do not translate a second time.
+		if (!state.widgetLoaded) {
+			// GTranslate reads __GT_TRANSLATE_LANGS when its library loads and
+			// starts translating by itself. Triggering it again here would
+			// translate the same text twice.
+			state.translatedTarget = language;
+			loadWidget(() => {});
 			return;
 		}
 
-		loadWidget(() => {
-			if (typeof window.doGTranslate === "function") {
-				// Switching language is user initiated: GTranslate restores the
-				// current text first and then translates to the new language.
-				window.doGTranslate(`${source}|${language}`);
-			}
-		});
+		if (state.translatedTarget === language) {
+			// This language is already applied; do not translate a second time.
+			return;
+		}
+
+		state.translatedTarget = language;
+		if (typeof window.doGTranslate === "function") {
+			// Switching language is user initiated: GTranslate restores the
+			// current text first and then translates to the new language.
+			window.doGTranslate(`${source}|${language}`);
+		}
 	}
 
 	function retranslatePage() {
@@ -233,6 +227,7 @@
 		if (gt && typeof gt.revert === "function") {
 			gt.revert();
 		}
+		state.translatedTarget = target;
 		setTimeout(() => {
 			if (typeof window.doGTranslate === "function") {
 				window.doGTranslate(`${source}|${target}`);
@@ -377,7 +372,8 @@
 				if (state.approved && state.language !== settings.default_language) {
 					setGTranslateState(settings.default_language, state.language);
 					setLanguageCookie(state.language);
-					loadWidget(() => translateNow());
+					state.translatedTarget = state.language;
+					loadWidget(() => {});
 				}
 			},
 		});
