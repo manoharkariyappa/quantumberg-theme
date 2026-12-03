@@ -21,6 +21,7 @@ _CSS_VERSION = max(
             "buttons.css",
             "misc.css",
             "dark_theme.css",
+            "desk_auto_translate.css",
         )
         if (_CSS_DIR / name).exists()
     ),
@@ -49,12 +50,14 @@ app_include_css = [
     # _css("dashboard.css"),
     # _css("charts.css"),
     _css("misc.css"),
+    _css("desk_auto_translate.css"),
     _css("dark_theme.css"),
     # _css("erpnext_overrides.css"),
 ]
 
 app_include_js = [
-    "/assets/custom_login/js/custom_desktop_icons.js"
+    "/assets/custom_login/js/custom_desktop_icons.js",
+    "/assets/custom_login/js/desk_auto_translate.js",
 ]
 # app_include_css = "/assets/custom_login/css/morphosis_theme.css"
 # Apps

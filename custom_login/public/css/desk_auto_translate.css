@@ -1,0 +1,56 @@
+.dat-translator-dialog {
+	font-size: 13px;
+}
+
+.dat-language-label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.dat-language-select {
+	width: 100%;
+	margin-bottom: 8px;
+	padding: 6px 8px;
+	border: 1px solid var(--border-color, #d1d8dd);
+	border-radius: 6px;
+	background: var(--fg-color, #fff);
+	color: var(--text-color, #36414c);
+}
+
+.dat-retranslate {
+	width: 100%;
+	padding: 7px 10px;
+	border: 1px solid var(--border-color, #d1d8dd);
+	border-radius: 6px;
+	background: var(--btn-bg, #f5f7fa);
+	color: var(--text-color, #36414c);
+	cursor: pointer;
+}
+
+.dat-retranslate:hover {
+	background: var(--hover-bg, #eef1f4);
+}
+
+.dat-consent-note {
+	margin-top: 8px;
+	color: var(--text-muted, #747e88);
+	font-size: 11px;
+	line-height: 1.4;
+}
+
+.dat-translating .dat-translator-dialog {
+	pointer-events: none;
+	opacity: 0.8;
+}
+
+html[data-theme="dark"] .dat-translator-dialog .dat-language-select,
+html[data-theme="dark"] .dat-translator-dialog .dat-retranslate {
+	background: #1e2936;
+	border-color: #3b4654;
+	color: #e6edf5;
+}
+
+html[data-theme="dark"] .dat-translator-dialog .dat-consent-note {
+	color: #a8b4c2;
+}
